@@ -1,7 +1,7 @@
 // src/core/audio.js
 import { state } from "./state.js";
 
-const PLAYLIST = ["/audio/ambient.mp3"];
+const PLAYLIST = [`${import.meta.env.BASE_URL}audio/ambient.mp3`];
 
 class AudioManager {
   constructor(tracks = PLAYLIST) {
