@@ -1,9 +1,7 @@
-
-// vite.config.js
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "/advent-calendar/",
+  base: "/CalendarioAdviento/",
 
   server: {
     port: 5173,
