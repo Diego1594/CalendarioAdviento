@@ -1,0 +1,639 @@
+/* src/styles/missions.css */
+.mission-fullscreen-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-warm-white);
+}
+
+.house-walk-viewport {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.house-walk-viewport canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.house-fallback-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 2rem;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(213, 192, 232, 0.35),
+      transparent 50%
+    ),
+    linear-gradient(160deg, #e8e5de 0%, #d5d3cd 100%);
+}
+
+.house-fallback-backdrop[hidden] {
+  display: none;
+}
+
+.fallback-message {
+  max-width: 440px;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+/* HUD flotante: atraviesa clics al 3D salvo en paneles .hud-interactive */
+.mission-hud-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.85rem 1rem 1rem;
+  gap: 0.65rem;
+}
+
+.hud-interactive {
+  pointer-events: auto;
+}
+
+/* Dock superior compacto y discreto */
+.hud-top-dock {
+  width: 100%;
+  max-width: 640px;
+  padding: 0.68rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: rgba(232, 229, 222, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(101, 69, 47, 0.16);
+  box-shadow: 0 10px 28px rgba(101, 69, 47, 0.1);
+}
+
+.hud-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.42rem;
+}
+
+.hud-level-code {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-violet);
+  text-align: center;
+}
+
+.hud-pill-btn {
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(101, 69, 47, 0.2);
+  background: rgba(250, 248, 245, 0.76);
+  color: var(--color-walnut);
+  font-size: 0.73rem;
+  font-weight: 600;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.hud-pill-btn:hover {
+  border-color: var(--color-violet);
+  background: rgba(213, 192, 232, 0.35);
+}
+
+.hud-progress-holder {
+  margin-bottom: 0.48rem;
+}
+
+.hud-sequence-dots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.hud-seq-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.32rem 0.58rem;
+  border-radius: var(--radius-sm);
+  background: rgba(250, 248, 245, 0.52);
+  border: 1px solid rgba(101, 69, 47, 0.12);
+  font-size: 0.68rem;
+  color: rgba(101, 69, 47, 0.65);
+}
+
+.hud-seq-step.is-available,
+.hud-seq-step.is-discovered {
+  background: rgba(250, 248, 245, 0.9);
+  border-color: var(--color-violet);
+  color: var(--color-violet);
+  font-weight: 600;
+}
+
+.hud-seq-step.is-completed {
+  background: rgba(82, 107, 69, 0.14);
+  border-color: rgba(82, 107, 69, 0.35);
+  color: var(--color-natural-green);
+  font-weight: 600;
+}
+
+.hud-seq-index {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.hud-seq-state {
+  font-size: 0.63rem;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Clúster central de tarjeta contextual y ayuda */
+.hud-mission-cluster {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.hud-floating-clue-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(232, 229, 222, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(150, 112, 189, 0.28);
+  box-shadow: 0 8px 24px rgba(101, 69, 47, 0.1);
+}
+
+.hud-active-objective-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-walnut);
+}
+
+.hud-help-circle-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-violet);
+  background: rgba(250, 248, 245, 0.9);
+  border: 1px solid rgba(150, 112, 189, 0.42);
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.hud-help-circle-btn:hover,
+.hud-help-circle-btn.is-active {
+  background: var(--color-violet);
+  color: #faf8f5;
+}
+
+/* Tarjeta contextual (Nota inicial, Descubrimiento, Cierre, Invitación Final) */
+.hud-contextual-card {
+  padding: 1.35rem 1.45rem;
+  border-radius: var(--radius-lg);
+  background: rgba(250, 248, 245, 0.92);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(150, 112, 189, 0.34);
+  box-shadow: 0 18px 46px rgba(101, 69, 47, 0.16);
+  max-height: calc(100dvh - 185px);
+  overflow-y: auto;
+  animation: contextualCardAppear 380ms var(--ease-luxury) both;
+}
+
+.hud-contextual-card.hud-card--final_invitation {
+  border-color: var(--color-violet);
+  background: linear-gradient(
+    180deg,
+    rgba(250, 248, 245, 0.96) 0%,
+    rgba(232, 229, 222, 0.95) 100%
+  );
+}
+
+@keyframes contextualCardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hud-card-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.mission-category-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: rgba(150, 112, 189, 0.16);
+  color: var(--color-violet);
+}
+
+.hud-mission-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hud-icon-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  color: var(--color-walnut);
+  background: rgba(191, 192, 190, 0.35);
+  transition: background var(--transition-fast);
+}
+
+.hud-icon-close:hover {
+  background: rgba(185, 160, 213, 0.35);
+}
+
+.hud-contextual-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--color-walnut);
+  line-height: 1.2;
+  margin-bottom: 0.65rem;
+}
+
+.hud-contextual-message {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: rgba(101, 69, 47, 0.9);
+  margin-bottom: 1rem;
+}
+
+.hud-next-clue-box {
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--color-violet);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgba(213, 192, 232, 0.22);
+  margin-bottom: 1.1rem;
+}
+
+.hud-next-clue-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-violet);
+  margin-bottom: 0.25rem;
+}
+
+.hud-next-clue-text {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-walnut);
+  line-height: 1.5;
+}
+
+.hud-contextual-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Bloque de plan directo en la Invitación Final */
+.final-invitation-plan {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(213, 192, 232, 0.24);
+  border: 1px solid rgba(150, 112, 189, 0.32);
+  margin-bottom: 1.1rem;
+}
+
+.plan-detail-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid rgba(101, 69, 47, 0.12);
+}
+
+.plan-detail-row:last-of-type {
+  border-bottom: none;
+}
+
+.plan-detail-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-violet);
+}
+
+.plan-detail-value {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--color-walnut);
+  text-align: right;
+}
+
+.plan-closing-line {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--color-walnut);
+}
+
+.invitation-secondary-note {
+  margin-top: 0.85rem;
+  font-size: 0.86rem;
+  color: rgba(101, 69, 47, 0.78);
+}
+
+/* Popover de pista y controles abierto por "?" */
+.hud-hint-popover {
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(150, 112, 189, 0.35);
+  box-shadow: var(--shadow-elevated);
+  font-size: 0.84rem;
+}
+
+.hud-hint-popover[hidden] {
+  display: none;
+}
+
+.hud-hint-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.hud-hint-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-violet);
+}
+
+.hud-hint-text {
+  color: var(--color-walnut);
+  margin-bottom: 0.65rem;
+}
+
+.hud-controls-guide {
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(101, 69, 47, 0.14);
+}
+
+.hud-controls-title {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(101, 69, 47, 0.72);
+  margin-bottom: 0.3rem;
+}
+
+.hud-controls-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  font-size: 0.76rem;
+  color: rgba(101, 69, 47, 0.86);
+}
+
+/* Avisos discretos abajo y centrados */
+.hud-bottom-hints {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  max-width: 520px;
+}
+
+.hud-door-hint {
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(101, 69, 47, 0.86);
+  color: #faf8f5;
+  font-size: 0.78rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+}
+
+.hud-door-hint[hidden] {
+  display: none;
+}
+
+.hud-controls-hint {
+  padding: 0.28rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(232, 229, 222, 0.72);
+  backdrop-filter: blur(10px);
+  color: rgba(101, 69, 47, 0.84);
+  font-size: 0.72rem;
+}
+
+.hud-controls-hint:empty {
+  display: none;
+}
+
+/* Joystick táctil móvil a la izquierda sin ser tapado por el HUD */
+.hud-touch-joystick {
+  display: none;
+  position: fixed;
+  left: 1.15rem;
+  bottom: 1.35rem;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: rgba(232, 229, 222, 0.38);
+  border: 1px solid rgba(150, 112, 189, 0.45);
+  backdrop-filter: blur(8px);
+  z-index: 15;
+  touch-action: none;
+}
+
+.hud-touch-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(150, 112, 189, 0.75);
+  box-shadow: 0 4px 12px rgba(101, 69, 47, 0.25);
+}
+
+@media (pointer: coarse) {
+  .hud-touch-joystick {
+    display: block;
+  }
+}
+
+/* Pantallas de recompensa y carta final */
+.reward-screen,
+.final-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reward-card,
+.final-letter-card {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
+  width: 100%;
+  padding: 2.75rem 2.3rem;
+}
+
+.reward-card {
+  text-align: center;
+}
+
+.reward-subtitle {
+  color: rgba(101, 69, 47, 0.78);
+  margin-top: 0.35rem;
+}
+
+.reward-illustration-box {
+  margin: 1.75rem auto;
+  padding: 1.4rem;
+  border-radius: var(--radius-md);
+  background: rgba(213, 192, 232, 0.22);
+  border: 1px solid rgba(150, 112, 189, 0.25);
+  max-width: 280px;
+}
+
+.reward-emblem {
+  font-size: 2rem;
+  color: var(--color-violet);
+  margin-bottom: 0.35rem;
+}
+
+.reward-artifact-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.reward-quote {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.reward-narrative {
+  margin-bottom: 1.8rem;
+  color: rgba(101, 69, 47, 0.88);
+}
+
+.final-letter-card {
+  border-radius: var(--radius-lg);
+  background: var(--surface-card-strong);
+  border: 1px solid rgba(150, 112, 189, 0.3);
+  box-shadow: var(--shadow-elevated);
+}
+
+.final-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.letter-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--color-violet);
+  margin: 1.25rem 0 1.5rem;
+}
+
+.letter-paragraph {
+  margin-bottom: 1rem;
+  font-size: 1.02rem;
+}
+
+.invitation-box {
+  margin-top: 1.75rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: rgba(213, 192, 232, 0.18);
+  border: 1px solid rgba(150, 112, 189, 0.28);
+}
+
+@media (max-width: 720px) {
+  .mission-hud-overlay {
+    padding: 0.6rem 0.65rem 0.75rem;
+  }
+
+  .hud-sequence-dots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hud-contextual-card {
+    max-height: calc(100dvh - 260px);
+    padding: 1.05rem 1rem;
+  }
+
+  .hud-bottom-hints {
+    margin-bottom: 4.6rem;
+    max-width: 240px;
+  }
+
+  .reward-card,
+  .final-letter-card {
+    padding: 1.65rem 1.25rem;
+  }
+}

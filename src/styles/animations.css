@@ -1,0 +1,64 @@
+/* src/styles/animations.css */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 700ms var(--ease-luxury) both;
+}
+
+/* Explosión radial de flores (Bienvenida, Recompensas y Final) */
+.flower-burst-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.burst-flower {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.15) rotate(0deg);
+  will-change: transform, opacity;
+}
+
+.flower-burst-layer.is-bursting .burst-flower {
+  animation: flowerBurstOut var(--duration) cubic-bezier(0.12, 0.85, 0.28, 1)
+    var(--delay) forwards;
+}
+
+@keyframes flowerBurstOut {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.15) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(1.1) rotate(var(--rot));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-burst-layer {
+    display: none;
+  }
+}
